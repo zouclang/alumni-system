@@ -194,7 +194,7 @@ export default function PostJobPage() {
             {/* Contact */}
             <div style={fieldStyle}>
               <label style={labelStyle}>联系方式 *
-                <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '12px', marginLeft: '8px' }}>仅投递者可见</span>
+                <span style={{ fontWeight: 400, color: '#94a3b8', fontSize: '12px', marginLeft: '8px' }}>注册校友可见</span>
               </label>
               <textarea style={{ ...inputStyle, minHeight: '80px', resize: 'vertical', lineHeight: 1.7 }} placeholder="如：微信：xxx，电话：138xxxxx" value={form.contact_info} onChange={e => setForm(p => ({ ...p, contact_info: e.target.value }))} required />
             </div>

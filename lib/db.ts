@@ -440,5 +440,49 @@ function initializeSchema(database: Database.Database) {
       )
     `);
   } catch(e) {}
+
+  // ── 连理供需汇 tables ────────────────────────────────────────────────────
+  try {
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS supply_demand_posts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        publisher_user_id INTEGER NOT NULL,
+        publisher_alumni_id INTEGER,
+        type TEXT NOT NULL,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        company_name TEXT,
+        location TEXT DEFAULT '苏州',
+        budget_or_price TEXT,
+        description TEXT NOT NULL,
+        tags TEXT DEFAULT '[]',
+        images TEXT DEFAULT '[]',
+        contact_name TEXT NOT NULL,
+        contact_phone TEXT NOT NULL,
+        contact_wechat TEXT,
+        contact_email TEXT,
+        is_contact_public INTEGER DEFAULT 0,
+        admin_contact TEXT DEFAULT '13913536653',
+        status TEXT DEFAULT 'PENDING',
+        reject_reason TEXT,
+        reviewed_by_user_id INTEGER,
+        reviewed_at DATETIME,
+        user_notified INTEGER DEFAULT 0,
+        view_count INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (publisher_user_id) REFERENCES users(id) ON DELETE CASCADE,
+        FOREIGN KEY (publisher_alumni_id) REFERENCES alumni(id) ON DELETE SET NULL,
+        FOREIGN KEY (reviewed_by_user_id) REFERENCES users(id) ON DELETE SET NULL
+      )
+    `);
+  } catch(e) {}
+
+  try { database.exec('CREATE INDEX IF NOT EXISTS idx_sd_type_status ON supply_demand_posts(type, status)'); } catch(e) {}
+  try { database.exec('CREATE INDEX IF NOT EXISTS idx_sd_publisher ON supply_demand_posts(publisher_user_id)'); } catch(e) {}
+  try { database.exec('CREATE INDEX IF NOT EXISTS idx_sd_status_created ON supply_demand_posts(status, created_at DESC)'); } catch(e) {}
+  try { database.exec('ALTER TABLE supply_demand_posts ADD COLUMN is_contact_public INTEGER DEFAULT 0;'); } catch(e) {}
+  try { database.exec("ALTER TABLE supply_demand_posts ADD COLUMN admin_contact TEXT DEFAULT '13913536653';"); } catch(e) {}
+  try { database.exec("ALTER TABLE supply_demand_posts ADD COLUMN images TEXT DEFAULT '[]';"); } catch(e) {}
 }
 

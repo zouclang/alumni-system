@@ -24,7 +24,11 @@ export default function LoginPage() {
 
       const data = await res.json();
       if (res.ok) {
-        if (data.user?.role === 'ADMIN') {
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get('redirect');
+        if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+          router.push(redirect);
+        } else if (data.user?.role === 'ADMIN') {
           router.push('/admin/permissions');
         } else {
           router.push('/');

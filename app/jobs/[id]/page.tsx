@@ -249,15 +249,39 @@ export default function JobDetailPage() {
           </div>
         </div>
 
-        {/* Contact info - only shown after applying */}
-        {(job.userApplied || applySuccess) && (
+        {/* Contact info - visible to all logged-in registered members */}
+        {job.contact_info && (
           <div style={{
             background: 'rgba(255,255,255,0.88)', backdropFilter: 'blur(20px)',
             borderRadius: '20px', padding: '24px',
             border: '1px solid #d1fae5',
             boxShadow: '0 4px 16px rgba(16,185,129,0.08)',
           }}>
-            <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#065f46', marginBottom: '12px' }}>📞 联系方式</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+              <h2 style={{ fontSize: '15px', fontWeight: 700, color: '#065f46', margin: 0 }}>📞 联系方式</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  if (navigator.clipboard?.writeText) {
+                    navigator.clipboard.writeText(job.contact_info).then(() => alert('联系方式已复制'));
+                  } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = job.contact_info;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    alert('联系方式已复制');
+                  }
+                }}
+                style={{
+                  padding: '5px 12px', borderRadius: '8px', border: '1px solid #a7f3d0',
+                  background: '#ecfdf5', color: '#047857', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
+                }}
+              >
+                📋 复制联系方式
+              </button>
+            </div>
             <div style={{ fontSize: '14px', color: '#374151', whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>{job.contact_info}</div>
           </div>
         )}

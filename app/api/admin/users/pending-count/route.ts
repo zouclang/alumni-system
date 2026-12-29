@@ -22,7 +22,13 @@ export async function GET(_request: NextRequest) {
       matchmakingPendingCount = mmPending?.count || 0;
     } catch (e) {}
 
-    const total = userPending.count + contactPending.count + correctionPending.count + matchmakingPendingCount;
+    let supplyDemandPendingCount = 0;
+    try {
+      const sdPending = db.prepare("SELECT COUNT(*) as count FROM supply_demand_posts WHERE status = 'PENDING'").get() as { count: number };
+      supplyDemandPendingCount = sdPending?.count || 0;
+    } catch (e) {}
+
+    const total = userPending.count + contactPending.count + correctionPending.count + matchmakingPendingCount + supplyDemandPendingCount;
 
     if (_request.nextUrl.searchParams.get('detail') === '1') {
       return NextResponse.json({ 
@@ -30,7 +36,8 @@ export async function GET(_request: NextRequest) {
         registration: userPending.count,
         contact: contactPending.count,
         correction: correctionPending.count,
-        matchmaking: matchmakingPendingCount
+        matchmaking: matchmakingPendingCount,
+        supplyDemand: supplyDemandPendingCount
       });
     }
 

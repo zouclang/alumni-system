@@ -58,3 +58,8 @@ Thumbs.db
 
 # public directory (static assets & uploaded html/images)
 /public/
+
+# event / gala temporary scripts & documents (never sync to GitHub)
+/*.py
+/temp_script.js
+*.docx

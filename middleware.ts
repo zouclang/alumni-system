@@ -43,23 +43,16 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/images/') ||
     pathname === '/cockpit-intro' ||
     pathname === '/cockpit-intro.html' ||
-    pathname === '/matchmaking-intro' ||
-    pathname === '/matchmaking-intro.html' ||
     pathname === '/jobs-intro' ||
     pathname === '/jobs-intro.html' ||
     pathname === '/alumni' ||
     pathname === '/alumni/' ||
     pathname.startsWith('/alumni/') ||
+    /^\/supply-demand\/\d+$/.test(pathname) ||
     pathname === '/alumni-intro' ||
     pathname === '/alumni-intro.html' ||
     pathname === '/directory-intro' ||
     pathname === '/directory-intro.html' ||
-    pathname === '/annual-gala-intro' ||
-    pathname === '/annual-gala-intro.html' ||
-    pathname === '/annual-gala-notice' ||
-    pathname === '/annual-gala-notice.html' ||
-    pathname === '/annual-gala-sponsorship' ||
-    pathname === '/annual-gala-sponsorship.html' ||
     pathname.endsWith('.html') ||
     pathname.endsWith('.css') ||
     pathname.endsWith('.js') ||
@@ -93,7 +86,11 @@ export async function middleware(request: NextRequest) {
     if (pathname.startsWith('/admin')) {
       return NextResponse.redirect(new URL('/admin', request.url));
     }
-    return NextResponse.redirect(new URL('/login', request.url));
+    const loginUrl = new URL('/login', request.url);
+    if (pathname !== '/' && !pathname.startsWith('/api/')) {
+      loginUrl.searchParams.set('redirect', pathname + request.nextUrl.search);
+    }
+    return NextResponse.redirect(loginUrl);
   }
 
   try {

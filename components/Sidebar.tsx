@@ -9,7 +9,10 @@ export default function Sidebar() {
   const router = useRouter();
 
   // If on independent data cockpit, do not render sidebar at all
-  if (pathname === '/cockpit' || pathname.startsWith('/cockpit/')) {
+  if (
+    pathname === '/cockpit' || 
+    pathname.startsWith('/cockpit/')
+  ) {
     return null;
   }
 
@@ -122,6 +125,7 @@ export default function Sidebar() {
     { href: '/stats', icon: '📊', label: '数据统计' },
     { href: '/council', icon: '🏛️', label: '理事会成员' },
     { href: '/jobs', icon: '🤝', label: '连理招聘', badge: jobUnreadCount > 0 ? jobUnreadCount : null },
+    { href: '/supply-demand', icon: '🔗', label: '连理供需汇' },
   ];
 
   if (user?.role === 'ADMIN') {

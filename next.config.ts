@@ -19,18 +19,6 @@ const nextConfig: NextConfig = {
         destination: "/alumni/index.html",
       },
       {
-        source: "/annual-gala-intro",
-        destination: "/annual-gala-intro.html",
-      },
-      {
-        source: "/annual-gala-notice",
-        destination: "/annual-gala-notice.html",
-      },
-      {
-        source: "/annual-gala-sponsorship",
-        destination: "/annual-gala-sponsorship.html",
-      },
-      {
         source: "/alumni-intro",
         destination: "/alumni-intro.html",
       },
@@ -41,10 +29,6 @@ const nextConfig: NextConfig = {
       {
         source: "/jobs-intro",
         destination: "/jobs-intro.html",
-      },
-      {
-        source: "/matchmaking-intro",
-        destination: "/matchmaking-intro.html",
       },
       {
         source: "/cockpit-intro",
